@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <header class="top">
+      <div>
+        <h1>My tasks</h1>
+        <p class="today" id="today"></p>
+      </div>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+    </header>
+
+    <section class="progress-box">
+      <div class="progress-info">
+        <span id="progressText">0 of 0 done</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="bar"><div class="fill" id="progressFill"></div></div>
+      <div class="stats">
+        <div><strong id="statTotal">0</strong><span>Total</span></div>
+        <div><strong id="statActive">0</strong><span>Active</span></div>
+        <div><strong id="statDone">0</strong><span>Done</span></div>
+        <div class="stat-overdue"><strong id="statOverdue">0</strong><span>Overdue</span></div>
+      </div>
+    </section>
+
+    <form class="add-form" id="taskForm">
+      <input type="text" id="title" placeholder="What do you need to do?" maxlength="100" required>
+      <textarea id="desc" rows="2" placeholder="Notes (optional)"></textarea>
+      <div class="row">
+        <select id="priority" aria-label="Priority">
+          <option value="low">Low priority</option>
+          <option value="medium" selected>Medium priority</option>
+          <option value="high">High priority</option>
+        </select>
+        <select id="category" aria-label="Category">
+          <option>Study</option>
+          <option>Work</option>
+          <option>Personal</option>
+          <option>Other</option>
+        </select>
+        <div class="date-picker" id="datePicker">
+  <button type="button" class="date-btn" id="dateBtn">📅 <span id="dateLabel">No due date</span></button>
+  <div class="calendar hidden" id="calendar">
+    <div class="cal-head">
+      <button type="button" class="cal-nav" id="prevMonth" aria-label="Previous month">‹</button>
+      <span id="calTitle"></span>
+      <button type="button" class="cal-nav" id="nextMonth" aria-label="Next month">›</button>
+    </div>
+    <div class="cal-grid cal-days">
+      <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+    </div>
+    <div class="cal-grid" id="calDates"></div>
+    <div class="cal-quick" id="calQuick">
+      <button type="button" data-quick="0">Today</button>
+      <button type="button" data-quick="1">Tomorrow</button>
+      <button type="button" data-quick="7">Next week</button>
+      <button type="button" data-quick="clear">Clear</button>
+    </div>
+  </div>
+</div>
+        <button type="submit" class="primary" id="submitBtn">Add task</button>
+        <button type="button" class="ghost hidden" id="cancelEdit">Cancel</button>
+      </div>
+    </form>
+
+    <section class="toolbar">
+      <input type="search" id="search" placeholder="Search tasks">
+      <div class="filters" id="filters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="active">Active</button>
+        <button class="chip" data-filter="done">Done</button>
+        <button class="chip" data-filter="overdue">Overdue</button>
+      </div>
+      <select id="sort" aria-label="Sort tasks">
+        <option value="manual">My order</option>
+        <option value="due">Due date</option>
+        <option value="priority">Priority</option>
+        <option value="newest">Newest</option>
+      </select>
+    </section>
+
+    <ul class="task-list" id="taskList"></ul>
+    <p class="empty hidden" id="empty">No tasks here. Add one above to get started.</p>
+
+    <footer class="bottom">
+      <span class="hint">Tip: drag tasks to reorder them when sorting by “My order”.</span>
+      <button class="ghost" id="clearDone">Clear completed</button>
+    </footer>
+  </div>
+
+  <div class="toast hidden" id="toast">
+    <span id="toastMsg"></span>
+    <button id="undoBtn">Undo</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
